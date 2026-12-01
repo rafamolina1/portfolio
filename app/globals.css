@@ -449,3 +449,22 @@ footer {
 .credential-list small {
   color: var(--muted);
 }
+
+.org-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+}
+.org-heading strong {
+  margin: 0;
+}
+.org-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.org-icon-wide {
+  width: 2.15rem;
+}
