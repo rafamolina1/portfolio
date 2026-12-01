@@ -9,6 +9,19 @@ const pulls = [
   {
     org: "U.S. Federal Government",
     repo: "Data.gov",
+    lang: "Python · Jinja · CSS",
+    id: 523,
+    base: "GSA/datagov-catalog",
+    pt: "Proteção contra spam nos formulários de contato",
+    en: "Spam protection for contact forms",
+    detail: [
+      "Reforcei os honeypots da página de contato e dos três formulários de widget com um campo de texto oculto via CSS. Padronizei a implementação com uma macro Jinja e adicionei logs de bloqueio sem registrar o conteúdo enviado. Validei com 429 testes unitários e 21 testes de navegador em Chromium, Firefox e WebKit.",
+      "I strengthened honeypots on the contact page and all three widget forms with a CSS-concealed text field. I standardized the implementation with a shared Jinja macro and added blocked-submission logs without recording submitted content. Validation included 429 unit tests and 21 browser tests across Chromium, Firefox and WebKit.",
+    ],
+  },
+  {
+    org: "U.S. Federal Government",
+    repo: "Data.gov",
     lang: "SCSS · Python",
     id: 521,
     base: "GSA/datagov-catalog",
