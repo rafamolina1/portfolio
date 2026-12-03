@@ -7,6 +7,19 @@ import { profile, trustSignals } from "../data/portfolio";
 
 const pulls = [
   {
+    org: "Brazilian Federal Government",
+    repo: "Ro-dou",
+    lang: "Python · HTML",
+    id: 388,
+    base: "gestaogovbr/Ro-dou",
+    pt: "Tabelas preservadas nos e-mails do governo brasileiro",
+    en: "Preserving tables in Brazilian government emails",
+    detail: [
+      "Corrigi uma regressão no sanitizador HTML que removia tabelas das publicações enviadas por e-mail. Preservei legendas e células mescladas, mantendo os bloqueios de conteúdo inseguro. Validei com 474 testes e envio local de e-mails nos quatro modos de conteúdo.",
+      "I fixed an HTML sanitizer regression that stripped tables from publications sent by email. I preserved captions and merged cells while retaining unsafe-content restrictions. Validation included 474 tests and local email delivery across all four content modes.",
+    ],
+  },
+  {
     org: "U.S. Federal Government",
     repo: "Data.gov",
     lang: "Python · Jinja · CSS",
@@ -75,6 +88,13 @@ const pulls = [
 
 
 function OrganizationIcon({ org }: { org: string }) {
+  if (org === "Brazilian Federal Government") {
+    return (
+      <svg className="org-icon org-icon-wide" viewBox="0 0 57 39" aria-hidden="true" focusable="false">
+        <rect width="57" height="39" fill="#009b3a"/><path d="M28.5 4 52 19.5 28.5 35 5 19.5Z" fill="#ffdf00"/><circle cx="28.5" cy="19.5" r="10" fill="#002776"/><path d="M19 17q10-1 19 6" fill="none" stroke="#fff" stroke-width="2"/>
+      </svg>
+    );
+  }
   if (org === "Google") {
     return (
       <svg className="org-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -195,7 +215,7 @@ export default function Home() {
               </a>
             </div>
             {pulls.map((p) => (
-              <article className="pull" key={p.id}>
+              <article className="pull" key={p.base + "/" + p.id}>
                 <div className="repo">
                   <div className="org-heading"><OrganizationIcon org={p.org} /><strong>{p.org}</strong></div>
                   <small>
